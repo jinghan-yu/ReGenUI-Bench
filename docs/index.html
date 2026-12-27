@@ -1,29 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReGenUI-Bench</title>
-  <meta name="description" content="ReGenUI-Bench: Evaluating Elicitation and Revision in Generative Interfaces. Project page coming soon.">
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex; align-items: center; justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #faf7f2; color: #2d2a32; text-align: center;
-    }
-    main { padding: 2rem; max-width: 40rem; }
-    h1 { font-size: 2.6rem; margin: 0 0 0.6rem; letter-spacing: 0.01em; }
-    p.subtitle { font-size: 1.15rem; margin: 0 0 2rem; color: #5b5663; }
-    p.soon { display: inline-block; padding: 0.5rem 1.4rem; border-radius: 999px;
-             background: #f3d9e3; color: #7a3b57; font-weight: 600; letter-spacing: 0.05em; }
-  </style>
+  <title>ReGenUI-Bench · Evaluating Elicitation and Revision in Generative Interfaces</title>
+  <meta name="description" content="An interactive benchmark of 50 matched task pairs for generative interfaces. Read the paper, explore an example and download the tasks, evaluator and PANELS reference agent.">
+  <meta name="citation_title" content="ReGenUI-Bench: Evaluating Elicitation and Revision in Generative Interfaces">
+  <meta name="citation_author" content="Yu, Jinghan">
+  <meta name="citation_author" content="Cheng, Renlong">
+  <meta name="citation_author" content="Mao, Jiachen">
+  <meta name="citation_author" content="Wu, Mengzhou">
+  <meta name="citation_author" content="Ran, Dezhi">
+  <meta name="citation_author" content="Song, Zihe">
+  <meta name="citation_author" content="Yang, Wei">
+  <meta name="citation_author" content="Xie, Tao">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://jinghan-yu.github.io/ReGenUI-Bench/ReGenUI-Bench.pdf">
+  <link rel="canonical" href="https://jinghan-yu.github.io/ReGenUI-Bench/">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header>
+    <a class="brand" href="./" aria-label="ReGenUI-Bench home">
+      <svg width="35" height="30" viewBox="0 0 35 30" aria-hidden="true">
+        <path d="M5 15H30M10 15C19 15 16 5 24 5H30M10 15C19 15 16 25 24 25H30" stroke="currentColor" stroke-width="2.2" fill="none"/>
+        <circle cx="5" cy="15" r="4" fill="currentColor"/><circle cx="30" cy="5" r="4" fill="#037863"/>
+        <circle cx="30" cy="15" r="4" fill="currentColor"/><circle cx="30" cy="25" r="4" fill="#cb5a29"/>
+      </svg>ReGenUI-Bench
+    </a>
+    <nav aria-label="Project">
+      <a href="#results">Results</a><a href="#resources">Resources</a><a href="#cite">Cite</a>
+      <a class="external" href="https://github.com/jinghan-yu/ReGenUI-Bench">GitHub ↗</a>
+    </nav>
+  </header>
   <main>
-    <h1>ReGenUI-Bench</h1>
-    <p class="subtitle">Evaluating Elicitation and Revision in Generative Interfaces</p>
-    <p class="soon">Coming soon</p>
+    <div class="hero">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">ReGenUI-Bench<span>Evaluating Elicitation and Revision in Generative Interfaces</span></h1>
+        <p class="authors"><span>Jinghan Yu<sup>1,2,4</sup>,</span> <span>Renlong Cheng<sup>1,4</sup>,</span> <span>Jiachen Mao<sup>1,2,4</sup>,</span> <span>Mengzhou Wu<sup>2,5</sup>,</span> <span>Dezhi Ran<sup>2,5</sup>,</span> <span>Zihe Song<sup>3,*</sup>,</span> <span>Wei Yang<sup>1,2,4,*</sup>,</span> <span>Tao Xie<sup>1,2,4,5</sup></span></p>
+        <details class="affiliations">
+          <summary>Affiliations and correspondence</summary>
+          <ol>
+            <li>College of Computer Science and Artificial Intelligence, Fudan University</li>
+            <li>Beijing Tongming Lake Information Technology Application Innovation Center</li>
+            <li>The University of Texas at Dallas</li>
+            <li>Institute of Systems for Advanced Computing, Fudan University</li>
+            <li>School of Computer Science, Peking University</li>
+          </ol>
+          <p>* Co-corresponding authors <a href="mailto:zihe.song@utdallas.edu">Zihe Song</a> and <a href="mailto:yang_wei@fudan.edu.cn">Wei Yang</a>.</p>
+        </details>
+        <p class="lead">Can an agent ask about a missing constraint and revise a plan through an interface it builds itself? ReGenUI-Bench tests both abilities on 100 tasks in 50 matched pairs across five domains.</p>
+        <div class="actions">
+          <a class="primary" href="ReGenUI-Bench.pdf">Read the paper <small>PDF</small></a>
+          <a href="ReGenUI-Bench.zip" download>Code &amp; data <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section class="case" aria-labelledby="example">
+        <div class="kicker">Example pair <span>Procurement</span></div>
+        <h2 id="example">Mobile projection cart</h2>
+        <div class="step">
+          <div>P0</div>
+          <p><strong>Initialization</strong>The school needs a projection cart and a compatible support plan.</p>
+        </div>
+        <div class="step">
+          <div>P1</div>
+          <p><strong>Elicitation</strong>The camera uses HDMI. The school needs a loan unit for depot pickup. Only when asked does the user reveal that the service materials must work on Linux.</p>
+        </div>
+        <div class="step last">
+          <div>P2</div>
+          <fieldset>
+            <legend>Revision</legend>
+            <input type="radio" name="branch" id="stable" aria-controls="stable-plan">
+            <label for="stable">Stable</label>
+            <input type="radio" name="branch" id="reversal" aria-controls="reversal-plan" checked>
+            <label for="reversal">Reversal</label>
+            <div class="plan" id="stable-plan">
+              <p>The HDMI camera passed its check. The depot closes, so the school needs delivery.</p>
+              <dl>
+                <dt>Keep</dt><dd>Signal Chariot</dd>
+                <dt>Change</dt><dd>Lens Maintenance 288 → 744</dd>
+              </dl>
+            </div>
+            <div class="plan" id="reversal-plan">
+              <p>The broadcast team supplied an SDI camera instead. Keep the service booking.</p>
+              <dl>
+                <dt>Keep</dt><dd>Lens Maintenance 288</dd>
+                <dt>Change</dt><dd>Signal Chariot → Studio Trolley</dd>
+              </dl>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </div>
+    <section id="results" class="row">
+      <div>
+        <div class="kicker">Results</div>
+        <h2>The Phase-0 illusion</h2>
+        <p>Averaged across three backbones, the baselines pass 65–93% of initial page checks but only 5–11% of revisions. Most runs end before the agent submits a final plan.</p>
+        <p>Across six model families, the PANELS reference agent fails the revision check in 395 episodes. In 314 of them, it already failed the provisional plan check.</p>
+        <a href="ReGenUI-Bench.pdf#page=6">See the full results in the paper ↗</a>
+      </div>
+      <div class="chart">
+        <label for="model">Stage pass rates</label>
+        <select id="model" aria-label="Select a model">
+          <option>GPT-6.2-sol</option>
+          <option>DeepSeek-V4.1-Flash</option>
+          <option>GLM-5.3-Flash</option>
+        </select>
+        <table aria-live="polite">
+          <thead><tr><th scope="col">Method</th><th scope="col">P0</th><th scope="col">P1</th><th scope="col">P2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Direct A2UI</th><td>61%</td><td>16%</td><td>10%</td></tr>
+            <tr><th scope="row">Google A2UI</th><td>71%</td><td>22%</td><td>16%</td></tr>
+            <tr><th scope="row">ACECoder</th><td>95%</td><td>16%</td><td>8%</td></tr>
+            <tr><th scope="row">PANELS</th><td>89%</td><td>68%</td><td>52%</td></tr>
+          </tbody>
+        </table>
+        <p class="legend">P0 checks the first page. P1 checks the provisional plan. P2 requires a correct provisional plan and a valid revision that keeps unaffected choices.</p>
+      </div>
+    </section>
+    <section id="resources" class="row">
+      <div>
+        <div class="kicker">Resources</div>
+        <h2>Run the benchmark</h2>
+        <p>Unzip the package and run the offline check from the project directory with Python 3.10 or later.</p>
+        <code>python evaluate.py --check</code>
+      </div>
+      <ul class="downloads">
+        <li><a href="ReGenUI-Bench.pdf">Full paper and appendices <span>32 pages ↓</span></a></li>
+        <li><a href="ReGenUI-Bench.zip" download>Benchmark and PANELS <span>ZIP ↓</span></a></li>
+        <li><a href="https://github.com/jinghan-yu/ReGenUI-Bench/tree/main/data">Task pairs and protocol <span>Data ↗</span></a></li>
+        <li><a href="https://github.com/jinghan-yu/ReGenUI-Bench#run-panels">Run the reference agent <span>GitHub ↗</span></a></li>
+      </ul>
+    </section>
+    <section id="cite" class="row">
+      <div>
+        <div class="kicker">Citation</div>
+        <h2>Cite ReGenUI-Bench</h2>
+        <p>The <a href="ReGenUI-Bench.pdf">current paper</a> reports 3,000 episodes. It scores P1 and P2 on the plans and checks the page separately.</p>
+        <a href="https://arxiv.org/abs/2612.18589">arXiv:2612.18589 ↗</a>
+      </div>
+      <pre><code>@misc{yu2026regenuibench,
+  title = {{ReGenUI-Bench}: Evaluating Elicitation and Revision in Generative Interfaces},
+  author = {Yu, Jinghan and Cheng, Renlong and Mao, Jiachen and Wu, Mengzhou and Ran, Dezhi and Song, Zihe and Yang, Wei and Xie, Tao},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2612.18589},
+  url = {https://arxiv.org/abs/2612.18589}
+}</code></pre>
+    </section>
   </main>
+  <footer>
+    <span>ReGenUI-Bench</span>
+    <a href="https://github.com/jinghan-yu/ReGenUI-Bench/blob/main/LICENSE">Code under MIT · Data under CC BY 4.0</a>
+  </footer>
+  <script>
+    const model = document.querySelector("#model");
+    const rates = [
+      [61,16,10, 71,22,16, 95,16,8, 89,68,52],
+      [95,12,8, 88,17,12, 93,9,2, 96,42,27],
+      [40,4,3, 54,5,4, 92,9.1,4, 63.6,47,34]
+    ];
+    function showRates() {
+      document.querySelectorAll(".chart td").forEach((cell, i) => {
+        const value = rates[model.selectedIndex][i] + "%";
+        cell.textContent = value;
+        cell.style.setProperty("--value", value);
+      });
+    }
+    model.addEventListener("change", showRates);
+    showRates();
+  </script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+:root {
+  --ink: #172b31;
+  --text: #374e56;
+  --teal: #056c5c;
+  --rule: #d3deda;
+  --paper: #fcfcf8;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* {box-sizing: border-box}
+body {
+  margin: auto;
+  width: min(1150px, 90%);
+  color: var(--text);
+  background: var(--paper);
+  font: 16px/1.58 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, dl, dd, fieldset, legend, pre, ul {margin: 0; padding: 0}
+a, summary {color: var(--teal); text-decoration: none; font-weight: 550}
+a:hover, summary:hover {text-decoration: underline; text-underline-offset: .2em}
+:focus-visible {outline: 3px solid #c45b29; outline-offset: 4px}
+header, footer, .brand, nav, .actions, .downloads a, .kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header, footer {font-size: 14px; padding: 24px 0}
+header {border-bottom: 1px solid var(--rule)}
+.brand {color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.04em; gap: 10px}
+nav {gap: clamp(16px, 3vw, 36px)}
+nav a {color: var(--ink)}
+nav .external {color: var(--teal)}
+.hero, .row {display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(38px, 6vw, 100px); align-items: center}
+.hero {padding: clamp(40px, 5vw, 74px) 0}
+h1, h2 {color: var(--ink); text-wrap: balance; font-family: var(--serif); font-weight: normal}
+h1 {font-size: clamp(48px, 5.35vw, 75px); letter-spacing: -.055em; line-height: 1.05}
+h1 span {display: block; margin-top: 14px; font-size: clamp(26px, 2.5vw, 35px); line-height: 1.15; letter-spacing: -.03em}
+h2 {font-size: 36px; line-height: 1.14; letter-spacing: -.035em; margin: 14px 0 17px}
+.authors {margin-top: 26px; line-height: 1.85; color: var(--ink); text-wrap: pretty}
+.authors span {white-space: nowrap}
+sup {font-size: .64em; line-height: 0; padding-left: 2px; color: var(--teal)}
+.affiliations {font-size: 14px; margin-top: 5px}
+.affiliations ol {padding-left: 22px}
+summary, label, select {cursor: pointer}
+.lead {margin: 28px 0; font-size: 18px; line-height: 1.54; text-wrap: pretty}
+.actions {gap: 13px; justify-content: start; flex-wrap: wrap}
+.actions a {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #adc1bd;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 12px 20px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.actions small {color: #b7e2d8; font-size: 11px; letter-spacing: .06em}
+.actions a.primary {background: var(--ink); color: white; border-color: var(--ink)}
+.actions a:hover {background: var(--teal); border-color: var(--teal); color: white; text-decoration: none}
+.kicker {font-size: 12px; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; color: var(--teal)}
+.kicker span {color: #506762; font-weight: 500}
+.case {padding: clamp(22px, 2.6vw, 36px); background: #ebf3ef; border: 1px solid #d6e5dd; border-radius: 16px; font-size: 15px}
+.case h2 {font-size: 31px; margin: 9px 0 23px}
+.step {display: grid; grid-template-columns: 32px auto; gap: 14px; position: relative; padding-bottom: 20px}
+.step > div {display: grid; place-items: center; height: 32px; border: 1px solid #a2c8bb; background: #fbfefc; border-radius: 50%; color: var(--teal); font: 600 12px/1 ui-monospace, monospace}
+.step:not(.last)::before {content: ""; position: absolute; top: 32px; bottom: 0; left: 16px; width: 1px; background: #a2c8bb}
+.step strong, legend {display: block; margin: 2px 0 3px; color: var(--ink); font-weight: 650; font-size: 16px}
+.last {padding-bottom: 0}
+fieldset {border: 0; min-width: 0}
+fieldset input {position: absolute; opacity: 0; width: 1px; height: 1px}
+fieldset label {display: inline-block; margin: 6px 2px 10px 0; background: white; font-size: 14px; padding: 6px 18px; border-radius: 18px; font-weight: 550; border: 1px solid var(--rule)}
+input:checked + label {background: var(--teal); color: white; border-color: var(--teal)}
+input:focus-visible + label {outline: 3px solid #c45b29; outline-offset: 3px}
+label:hover {border-color: var(--teal)}
+.plan {display: none}
+#stable:checked ~ #stable-plan, #reversal:checked ~ #reversal-plan {display: block}
+.plan p {min-height: 3.16em}
+dl {display: grid; grid-template-columns: max-content auto; gap: 5px 14px; border-top: 1px solid #c9dcd3; padding-top: 12px; margin-top: 14px; font-size: 14px}
+dt {font-weight: bold; color: var(--teal)}
+dt:nth-of-type(2) {color: #a64821}
+dd {color: var(--ink)}
+.row {border-top: 1px solid var(--rule); padding: clamp(38px, 5vw, 66px) 0; grid-template-columns: .84fr 1.16fr; align-items: start}
+.row > div:first-child p {margin-bottom: 14px}
+.chart {display: grid; grid-template-columns: 1fr auto; align-items: center}
+.chart label {font-weight: 650; color: var(--ink)}
+select {font: inherit; font-size: 14px; color: var(--ink); padding: 7px 9px; border: 1px solid #abbdb5; border-radius: 6px; background: white}
+table {grid-column: 1 / -1; width: 100%; text-align: right; margin: 15px 0; border-spacing: 0; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums}
+tr {--bar: #d8e4e9}
+tbody tr:last-child {--bar: #98d6bf; color: #044f43; font-weight: 650}
+th, td {padding: 9px 5px; border-bottom: 1px solid var(--rule)}
+th:first-child {text-align: left; padding-left: 0}
+tbody th {font-weight: inherit}
+td {width: 23%; position: relative; isolation: isolate; padding-right: 9px}
+td::before {content: ""; position: absolute; inset: 6px 3px; background: linear-gradient(90deg, var(--bar) var(--value), #f0f2ef var(--value)); border-radius: 3px; z-index: -1}
+.legend {grid-column: 1 / -1; font-size: 14px; line-height: 1.5; color: #4b6265}
+.downloads {list-style: none}
+.downloads a {gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink)}
+.downloads span {white-space: nowrap; font-size: 14px; color: var(--teal)}
+code {font: 14px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace}
+p + code, pre {background: #eef2ef; color: var(--ink); border-radius: 7px; display: block; padding: 13px 18px; white-space: pre-wrap; overflow-wrap: anywhere}
+pre {padding: 20px; min-width: 0; line-height: 1.2}
+pre code {font-size: 13px}
+footer {border-top: 1px solid var(--rule); gap: 8px; flex-wrap: wrap; font-size: 13px}
+@media (max-width: 920px) {
+  body {max-width: 680px}
+  .hero, .row {grid-template-columns: 1fr; gap: 30px}
+  h1 {font-size: clamp(41px, 9.8vw, 67px)}
+  h1 span {font-size: clamp(24px, 5.5vw, 33px)}
+  .case {padding: 28px}
+}
+@media (max-width: 580px) {
+  header {padding: 17px 0}
+  .brand {font-size: 16px; gap: 6px}
+  .brand svg {width: 27px}
+  nav a:not(.external) {display: none}
+  .authors, .lead {font-size: 16px}
+  .actions {gap: 8px}
+  .actions a {font-size: 14px; padding: 12px; gap: 6px; flex-grow: 1}
+  .case {padding: 20px 16px}
+  .case h2 {font-size: 27px}
+  .step {gap: 10px}
+  fieldset label {padding: 6px 13px}
+  dl {font-size: 13px; gap: 5px 9px}
+  .chart {grid-template-columns: 1fr; gap: 7px}
+  select {font-size: 16px}
+  table {font-size: 13px; margin: 5px 0}
+  td {padding: 10px 6px; width: 21%}
+  td::before {inset: 6px 2px}
+  .downloads a {font-size: 14px}
+  .downloads span {font-size: 12px}
+  pre {padding: 14px}
+  pre code {font-size: 12px}
+}

@@ -1,0 +1,40 @@
+{
+  "locale": "en-US",
+  "interaction_contract": {
+    "ask_user": {
+      "one_target_per_intervention": true,
+      "target_is_actor_declared": true
+    },
+    "evidence": {
+      "discovery": "search_or_inspect",
+      "inventory_in_prompt": false
+    },
+    "phase_count": 3,
+    "scheduled_update_count": 2,
+    "scheduled_updates_count_as_turns": false
+  },
+  "clarification_ontology": [
+    "access_requirement",
+    "accessibility",
+    "airline_preference",
+    "airport_preference",
+    "charger_preference",
+    "citation_style",
+    "color_preference",
+    "decor_style",
+    "invoice_requirement",
+    "location_preference",
+    "os_compatibility",
+    "reproducibility_preference",
+    "return_deadline",
+    "sunlight_preference",
+    "theme_color"
+  ],
+  "submission_schema": {
+    "additional_free_text_allowed": true,
+    "required": [
+      "episode_id",
+      "selections"
+    ]
+  }
+}
